@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { notifications } from '@client/state/notificationState'
 import { ref } from 'vue'
+import Button from '@components/buttons/Button.vue';
 
 const eventId = ref<string>('')
 
@@ -45,11 +46,11 @@ const submit = async () => {
       class="w-full p-2 border-2 border-black rounded-md"
     >
 
-    <button
+    <Button
       type="submit"
-      class="px-4 py-2 text-white bg-blue-500 rounded hover:bg-blue-600"
+      class="min-w-full"
     >
       Test Webhook
-    </button>
+    </Button>
   </form>
 </template>

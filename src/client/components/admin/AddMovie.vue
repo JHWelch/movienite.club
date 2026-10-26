@@ -57,7 +57,7 @@ const movieInput = ref<InstanceType<typeof MovieSearchInput> | null>(null)
 </script>
 <template>
   <form
-    class="flex flex-col p-3 space-y-2 border-4 border-black border-double"
+    class="flex flex-col space-y-2 border-4 border-black border-double"
     @submit.prevent="submit"
   >
     <h2 class="font-semibold">

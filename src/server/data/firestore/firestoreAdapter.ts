@@ -27,6 +27,7 @@ import User from '@server/models/user'
 import { randomUUID } from 'crypto'
 import { DateTime } from 'luxon'
 import { CHICAGO } from '@server/config/tz'
+import { Rsvp } from '@server/models/rsvp'
 
 export default class FirestoreAdapter {
   static readonly globalsCollectionName = 'globals'
@@ -134,6 +135,15 @@ export default class FirestoreAdapter {
     }
 
     return Event.fromFirebase(document.data())
+  }
+
+  getRsvps = async (event: string): Promise<Rsvp[]> => {
+    const rsvpsSnapshot = await getDocs(query(
+      this.rsvpCollection,
+      where('event', '>=', event),
+    ))
+
+    return rsvpsSnapshot.docs.map((doc) => Rsvp.fromFirebase(doc.data()))
   }
 
   createRsvp = async (

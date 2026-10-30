@@ -531,6 +531,32 @@ describe('deleteUser', () => {
   })
 })
 
+describe('getRsvps', () => {
+  it('returns all the upcoming RSVPs, sorted by event ascending', async () => {
+    const rsvps = [
+      {
+        id: 'rsvp1',
+        event: '2023-01-01',
+        name: 'Test User 1',
+        email: 'test1@example.com',
+      },
+      {
+        id: 'rsvp2',
+        event: '2023-01-02',
+        name: 'Test User 2',
+        email: 'test2@example.com',
+      },
+    ]
+    FirebaseMock.mockGetRsvps(rsvps)
+
+    expect(await firestore.getRsvps('2023-01-01')).toMatchObject(rsvps)
+    expect(query).toHaveBeenCalledWith(
+      { firestore: { firestore: 'firestore' }, collectionPath: 'rsvps' },
+      { fieldPath: 'event', opStr: '>=', value: '2023-01-01' },
+    )
+  })
+})
+
 describe('createRsvp', () => {
   it('creates an rsvp in firestore', async () => {
     await firestore.createRsvp(

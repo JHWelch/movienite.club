@@ -27,6 +27,19 @@ export class FirebaseMock {
     }))
   }
 
+  static mockGetRsvps (rsvps: FirebaseRsvp[] = []) {
+    getDocs.mockImplementation(() => ({
+      docs: rsvps.map((rsvp) => ({
+        data: () => ({
+          id: rsvp.id,
+          event: rsvp.event,
+          name: rsvp.name,
+          email: rsvp.email,
+        }),
+      })),
+    }))
+  }
+
   static mockEvents (events: FirebaseEvent[]) {
     getDocs.mockImplementation(() => ({
       docs: events.map((event) => ({
@@ -176,4 +189,11 @@ export type FirebaseEventConstructor = {
   movies?: Movie[]
   lastEditedTime?: DateTime|string
   submittedBy?: string | null
+}
+
+export type FirebaseRsvp = {
+  id: string
+  event: string
+  name: string
+  email: string
 }

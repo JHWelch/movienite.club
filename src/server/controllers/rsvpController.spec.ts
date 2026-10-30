@@ -34,6 +34,41 @@ const mockBody = ({
   reminders?: any // eslint-disable-line @typescript-eslint/no-explicit-any
 } = {}) => ({ name, email, reminders })
 
+describe('index', () => {
+  let req: Request
+  let firestore: FirestoreAdapter
+
+  beforeEach(() => {
+    firestore = new FirestoreAdapter(mockConfig())
+    req = getMockReq({
+      params: { eventId: '2021-01-01' },
+    })
+  })
+
+  it('should return a list of RSVPs', async () => {
+    const rsvps = [
+      {
+        id: 'rsvp1',
+        event: '2023-01-01',
+        name: 'Test User 1',
+        email: 'test1@example.com',
+      },
+      {
+        id: 'rsvp2',
+        event: '2023-01-02',
+        name: 'Test User 2',
+        email: 'test2@example.com',
+      },
+    ]
+    FirebaseMock.mockGetRsvps(rsvps)
+
+    await new RsvpController(firestore).index(req, res)
+
+    expect(res.status).toHaveBeenCalledWith(200)
+    expect(res.json).toHaveBeenCalledWith(rsvps)
+  })
+})
+
 describe('store', () => {
   let firestoreAdapter: FirestoreAdapter
   let req: Request

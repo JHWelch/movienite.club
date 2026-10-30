@@ -9,6 +9,15 @@ export default class RsvpController {
     private firestore: FirestoreAdapter,
   ) {}
 
+  index = async (req: Request, res: Response): Promise<void> => {
+    const { eventId } = req.params
+    const id = Array.isArray(eventId) ? eventId[0] : eventId
+
+    const rsvps = await this.firestore.getRsvps(id)
+
+    res.status(200).json(rsvps)
+  }
+
   store = async (req: Request, res: Response): Promise<void> => {
     if (!this.validate(req, res)) return
 

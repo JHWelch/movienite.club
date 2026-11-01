@@ -32,9 +32,10 @@ export class FirebaseMock {
       docs: rsvps.map((rsvp) => ({
         data: () => ({
           id: rsvp.id,
-          event: rsvp.event,
           name: rsvp.name,
           email: rsvp.email,
+          date: rsvp.date,
+          event: rsvp.event,
         }),
       })),
     }))
@@ -194,6 +195,7 @@ export type FirebaseEventConstructor = {
 export type FirebaseRsvp = {
   id: string
   event: string
+  date: Timestamp
   name: string
   email: string
 }

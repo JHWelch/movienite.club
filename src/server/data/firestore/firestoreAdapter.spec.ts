@@ -533,26 +533,45 @@ describe('deleteUser', () => {
 
 describe('getRsvps', () => {
   it('returns all the upcoming RSVPs, sorted by event ascending', async () => {
+    const date1 = DateTime.fromSQL('2023-01-02')
+    const date2 = DateTime.fromSQL('2023-01-03')
     const rsvps = [
       {
         id: 'rsvp1',
-        event: '2023-01-01',
+        event: '2023-01-03',
+        date: Timestamp.fromDate(date1.toJSDate()),
         name: 'Test User 1',
         email: 'test1@example.com',
       },
       {
         id: 'rsvp2',
-        event: '2023-01-02',
+        event: '2023-01-03',
+        date: Timestamp.fromDate(date2.toJSDate()),
         name: 'Test User 2',
         email: 'test2@example.com',
       },
     ]
     FirebaseMock.mockGetRsvps(rsvps)
 
-    expect(await firestore.getRsvps('2023-01-01')).toMatchObject(rsvps)
+    const results = await firestore.getRsvps('2023-01-01')
+
+    expect(results).toMatchObject([
+      {
+        ...rsvps[0],
+        date: date1,
+      },
+      {
+        ...rsvps[1],
+        date: date2,
+      },
+    ])
     expect(query).toHaveBeenCalledWith(
       { firestore: { firestore: 'firestore' }, collectionPath: 'rsvps' },
-      { fieldPath: 'event', opStr: '>=', value: '2023-01-01' },
+      {
+        fieldPath: 'date',
+        opStr: '>=',
+        value: Timestamp.fromDate(DateTime.fromSQL('2023-01-01').toJSDate()),
+      },
     )
   })
 })

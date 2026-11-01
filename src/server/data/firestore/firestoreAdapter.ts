@@ -140,7 +140,7 @@ export default class FirestoreAdapter {
   getRsvps = async (event: string): Promise<Rsvp[]> => {
     const rsvpsSnapshot = await getDocs(query(
       this.rsvpCollection,
-      where('event', '>=', event),
+      where('date', '>=', Timestamp.fromDate(DateTime.fromSQL(event).toJSDate())),
     ))
 
     return rsvpsSnapshot.docs.map((doc) => Rsvp.fromFirebase(doc.data()))

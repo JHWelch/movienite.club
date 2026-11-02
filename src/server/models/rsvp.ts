@@ -1,5 +1,5 @@
 import { RsvpDto } from '@shared/dtos'
-import { DocumentData } from 'firebase-admin/firestore'
+import { DocumentData } from 'firebase/firestore'
 import { DateTime } from 'luxon'
 
 export class Rsvp {

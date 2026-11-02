@@ -1,3 +1,4 @@
+import { RsvpDto } from '@shared/dtos'
 import { DocumentData } from 'firebase-admin/firestore'
 import { DateTime } from 'luxon'
 
@@ -18,5 +19,15 @@ export class Rsvp {
       record.name,
       record.email,
     )
+  }
+
+  toDto (): RsvpDto {
+    return {
+      id: this.id,
+      event: this.event,
+      date: this.date.toSQLDate() ?? '-',
+      name: this.name,
+      email: this.email,
+    }
   }
 }

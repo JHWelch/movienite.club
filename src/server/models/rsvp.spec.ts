@@ -8,17 +8,37 @@ describe('fromFirebase', () => {
     const rsvp = Rsvp.fromFirebase({
       id: 'abc123',
       event: '2026-10-23',
+      date: timestampFromString('2026-10-23'),
       name: 'John Doe',
       email: 'john@example.com',
-      date: timestampFromString('2026-10-23'),
     })
 
     expect(rsvp).toEqual({
       id: 'abc123',
       event: '2026-10-23',
+      date: DateTime.fromSQL('2026-10-23'),
       name: 'John Doe',
       email: 'john@example.com',
-      date: DateTime.fromSQL('2026-10-23'),
+    })
+  })
+})
+
+describe('toDto', () => {
+  it('should convert RSVP model to DTO', () => {
+    const rsvp = new Rsvp(
+      'abc123',
+      '2026-10-23',
+      DateTime.fromSQL('2026-10-23'),
+      'John Doe',
+      'john@example.com',
+    )
+
+    expect(rsvp.toDto()).toEqual({
+      id: 'abc123',
+      event: '2026-10-23',
+      date: '2026-10-23',
+      name: 'John Doe',
+      email: 'john@example.com',
     })
   })
 })

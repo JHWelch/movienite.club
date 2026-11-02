@@ -28,6 +28,7 @@ import { randomUUID } from 'crypto'
 import { DateTime } from 'luxon'
 import { CHICAGO } from '@server/config/tz'
 import { Rsvp } from '@server/models/rsvp'
+import { timestampFromString } from '../dateUtils'
 
 export default class FirestoreAdapter {
   static readonly globalsCollectionName = 'globals'
@@ -140,7 +141,7 @@ export default class FirestoreAdapter {
   getRsvps = async (event: string): Promise<Rsvp[]> => {
     const rsvpsSnapshot = await getDocs(query(
       this.rsvpCollection,
-      where('date', '>=', Timestamp.fromDate(DateTime.fromSQL(event).toJSDate())),
+      where('date', '>=', timestampFromString(event)),
     ))
 
     return rsvpsSnapshot.docs.map((doc) => Rsvp.fromFirebase(doc.data()))
@@ -154,6 +155,7 @@ export default class FirestoreAdapter {
     await addDoc(this.rsvpCollection, {
       event,
       name,
+      date: timestampFromString(event),
       createdAt: Timestamp.now(),
       email: email || null,
     })

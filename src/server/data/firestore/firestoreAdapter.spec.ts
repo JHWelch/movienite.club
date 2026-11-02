@@ -27,6 +27,7 @@ import { RichText } from '@shared/dtos'
 import { DateTime } from 'luxon'
 import { TZ } from '@server/config/tz'
 import MockDate from 'mockdate'
+import { timestampFromString } from '../dateUtils'
 
 vi.mock('firebase-admin/app')
 vi.mock('firebase/app')
@@ -538,15 +539,13 @@ describe('getRsvps', () => {
     const rsvps = [
       {
         id: 'rsvp1',
-        event: '2023-01-03',
-        date: Timestamp.fromDate(date1.toJSDate()),
+        event: '2023-01-02',
         name: 'Test User 1',
         email: 'test1@example.com',
       },
       {
         id: 'rsvp2',
         event: '2023-01-03',
-        date: Timestamp.fromDate(date2.toJSDate()),
         name: 'Test User 2',
         email: 'test2@example.com',
       },
@@ -570,7 +569,7 @@ describe('getRsvps', () => {
       {
         fieldPath: 'date',
         opStr: '>=',
-        value: Timestamp.fromDate(DateTime.fromSQL('2023-01-01').toJSDate()),
+        value: timestampFromString('2023-01-01'),
       },
     )
   })
@@ -588,6 +587,7 @@ describe('createRsvp', () => {
       FirebaseMock.mockCollection('rsvps'),
       {
         event: '2023-01-01',
+        date: timestampFromString('2023-01-01'),
         name: 'test name',
         email: 'test@example.com',
         createdAt: expect.any(Timestamp.constructor),

@@ -13,6 +13,7 @@ import { DateTime } from 'luxon'
 import { TMDB_POSTER_URL } from '@server/data/tmdb/constants'
 import { TZ } from '@server/config/tz'
 import MockDate from 'mockdate'
+import { timestampFromString } from '@server/data/dateUtils'
 
 const { res, mockClear } = getMockRes()
 
@@ -65,7 +66,10 @@ describe('index', () => {
     await new RsvpController(firestore).index(req, res)
 
     expect(res.status).toHaveBeenCalledWith(200)
-    expect(res.json).toHaveBeenCalledWith(rsvps)
+    expect(res.json).toHaveBeenCalledWith(rsvps.map(rsvp => ({
+      ...rsvp,
+      date: DateTime.fromSQL(rsvp.event),
+    })))
   })
 })
 
@@ -149,6 +153,7 @@ describe('store', () => {
           event: '2021-01-01',
           name: 'test name',
           email: 'test@example.com',
+          date: timestampFromString('2021-01-01'),
           createdAt: expect.any(Timestamp.constructor),
         },
       )
@@ -222,6 +227,7 @@ describe('store', () => {
               event: '2021-01-01',
               name: 'test name',
               email: 'test@example.com',
+              date: timestampFromString('2021-01-01'),
               createdAt: expect.any(Timestamp.constructor),
             },
           )
@@ -259,6 +265,7 @@ describe('store', () => {
               event: '2021-01-01',
               name: 'test name',
               email: 'test@example.com',
+              date: timestampFromString('2021-01-01'),
               createdAt: expect.any(Timestamp.constructor),
             },
           )
@@ -296,6 +303,7 @@ describe('store', () => {
               event: '2021-01-01',
               name: 'test name',
               email: 'test@example.com',
+              date: timestampFromString('2021-01-01'),
               createdAt: expect.any(Timestamp.constructor),
             },
           )
@@ -339,6 +347,7 @@ describe('store', () => {
             event: '2021-01-01',
             name: 'test name',
             email: null,
+            date: timestampFromString('2021-01-01'),
             createdAt: expect.any(Timestamp.constructor),
           },
         )

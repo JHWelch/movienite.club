@@ -12,6 +12,7 @@ import { RichText } from '@shared/dtos'
 import { DateTime } from 'luxon'
 import { TZ } from '@server/config/tz'
 import { Mock } from 'vitest'
+import { timestampFromString } from '@server/data/dateUtils'
 
 const getDocs = _getDocs as Mock
 const getDoc = _getDoc as Mock
@@ -34,7 +35,7 @@ export class FirebaseMock {
           id: rsvp.id,
           name: rsvp.name,
           email: rsvp.email,
-          date: rsvp.date,
+          date: timestampFromString(rsvp.event),
           event: rsvp.event,
         }),
       })),
@@ -195,7 +196,6 @@ export type FirebaseEventConstructor = {
 export type FirebaseRsvp = {
   id: string
   event: string
-  date: Timestamp
   name: string
   email: string
 }

@@ -1,3 +1,6 @@
+import { Timestamp } from 'firebase-admin/firestore'
+import { DateTime } from 'luxon'
+
 export const today = () => dateToString(new Date())
 
 export const tomorrow = (): string => {
@@ -21,3 +24,6 @@ export const dateToString = (date: Date): string => {
     array[1],
   ].join('-')
 }
+
+export const timestampFromString = (dateString: string) =>
+  Timestamp.fromDate(DateTime.fromSQL(dateString).toJSDate())

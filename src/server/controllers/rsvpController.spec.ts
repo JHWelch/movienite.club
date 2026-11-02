@@ -68,7 +68,7 @@ describe('index', () => {
     expect(res.status).toHaveBeenCalledWith(200)
     expect(res.json).toHaveBeenCalledWith(rsvps.map(rsvp => ({
       ...rsvp,
-      date: DateTime.fromSQL(rsvp.event),
+      date: rsvp.event,
     })))
   })
 })

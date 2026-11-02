@@ -15,7 +15,7 @@ export default class RsvpController {
 
     const rsvps = await this.firestore.getRsvps(id)
 
-    res.status(200).json(rsvps)
+    res.status(200).json(rsvps.map(rsvp => rsvp.toDto()))
   }
 
   store = async (req: Request, res: Response): Promise<void> => {

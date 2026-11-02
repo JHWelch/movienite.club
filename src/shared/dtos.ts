@@ -24,6 +24,14 @@ export type EventDto = {
   submittedBy: string | null
 }
 
+export type RsvpDto = {
+  id: string
+  event: string
+  name: string
+  email: string
+  date: string
+}
+
 export type TextStyle = {
   bold: boolean
   italic: boolean

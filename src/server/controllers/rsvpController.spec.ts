@@ -22,7 +22,7 @@ vi.mock('firebase/firestore')
 beforeEach(() => {
   vi.clearAllMocks()
   mockClear()
-  MockDate.set('2021-01-01')
+  MockDate.set('2021-01-01T18:00:00.000Z')
 })
 
 const mockBody = ({
@@ -41,9 +41,7 @@ describe('index', () => {
 
   beforeEach(() => {
     firestore = new FirestoreAdapter(mockConfig())
-    req = getMockReq({
-      params: { eventId: '2021-01-01' },
-    })
+    req = getMockReq()
   })
 
   it('should return a list of RSVPs', async () => {
@@ -63,8 +61,10 @@ describe('index', () => {
     ]
     FirebaseMock.mockGetRsvps(rsvps)
 
+    const getRsvps = vi.spyOn(firestore, 'getRsvps')
     await new RsvpController(firestore).index(req, res)
 
+    expect(getRsvps).toHaveBeenCalledWith('2021-01-01')
     expect(res.status).toHaveBeenCalledWith(200)
     expect(res.json).toHaveBeenCalledWith(rsvps.map(rsvp => ({
       ...rsvp,

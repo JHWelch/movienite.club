@@ -3,7 +3,7 @@ import {
 } from '@notionhq/client/build/src/api-endpoints'
 import { Movie, MovieDtoOptions } from '@server/models/movie'
 import type EventProperties from '@server/types/eventProperties'
-import { DocumentData, Timestamp, WithFieldValue } from 'firebase/firestore'
+import { DocumentData, Timestamp, WithFieldValue } from 'firebase-admin/firestore'
 import { FirestoreEvent } from '@server/data/firestore/firestoreTypes'
 import { RichText, EventDto } from '@shared/dtos'
 import { timeStringAsMinutes } from '@server/helpers/timeStrings'
@@ -172,6 +172,10 @@ export class Event {
     const minutes = timeStringAsMinutes(firstTime?.time ?? '6:00 PM')
 
     return this.date.plus({ minutes: minutes - 30 })
+  }
+
+  get rsvpUrl (): string {
+    return `events/${this.dateString}?rsvp`
   }
 
   private breaks (movies: Movie[]): number {

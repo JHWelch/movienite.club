@@ -87,5 +87,12 @@
   },
   "optionalDependencies": {
     "@rollup/rollup-linux-x64-gnu": "^4.68.9"
+  },
+  "allowScripts": {
+    "@firebase/util@1.15.3": true,
+    "esbuild@0.28.1": true,
+    "fsevents@2.3.3": true,
+    "protobufjs@7.6.5": true,
+    "re2@1.26.1": true
   }
 }

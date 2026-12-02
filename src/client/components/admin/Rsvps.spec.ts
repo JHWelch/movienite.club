@@ -1,11 +1,10 @@
 /** @vitest-environment jsdom */
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, expect, it } from 'vitest'
 import { flushPromises, mount, VueWrapper } from '@vue/test-utils'
-import AdminPage from '@pages/AdminPage.vue'
 import fetchMock from '@fetch-mock/vitest'
 import RsvpFactory from '@client/__tests__/utils/factories/rsvpFactory'
-import Rsvps from './Rsvps.vue'
+import Rsvps from '@components/admin/Rsvps.vue'
 
 let wrapper: VueWrapper
 

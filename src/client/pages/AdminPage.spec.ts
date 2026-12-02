@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { flushPromises, mount, VueWrapper } from '@vue/test-utils'
 import AdminPage from '@pages/AdminPage.vue'
 import fetchMock from '@fetch-mock/vitest'
+import RsvpFactory from '@client/__tests__/utils/factories/rsvpFactory'
 
 let wrapper: VueWrapper
 
@@ -72,6 +73,9 @@ describe('correct password - logged in', () => {
       newLastUpdated: '2021-01-01T00:00:00.000Z',
       tmdbMoviesSynced: Array.from({ length: 32 }, () => {}),
     })
+    fetchMock.get('/api/admin/rsvps', [1,2,3].map(
+      n => new RsvpFactory().forNumber(n).build(),
+    ))
 
     wrapper = mount(AdminPage)
     await wrapper.byTestId('input-password').setValue('password')
@@ -90,5 +94,11 @@ describe('correct password - logged in', () => {
     expect(wrapper.text())
       .toContain(new Date('2021-01-01T00:00:00.000Z').toLocaleString())
     expect(wrapper.text()).toContain('32')
+  })
+
+  it('shows RSVPs', async () => {
+    expect(wrapper.text()).toContain('Test User 1')
+    expect(wrapper.text()).toContain('Test User 2')
+    expect(wrapper.text()).toContain('Test User 3')
   })
 })

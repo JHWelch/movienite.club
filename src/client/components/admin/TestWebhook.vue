@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { notifications } from '@client/state/notificationState'
 import { ref } from 'vue'
-import Button from '@components/buttons/Button.vue';
+import Button from '@components/buttons/Button.vue'
 
 const eventId = ref<string>('')
 

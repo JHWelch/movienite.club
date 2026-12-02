@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { RsvpDto } from '@shared/dtos';
-import { ref } from 'vue';
+import { RsvpDto } from '@shared/dtos'
+import { ref } from 'vue'
 
 const props = defineProps<{
   password: string
@@ -10,8 +10,8 @@ const rsvps = ref<RsvpDto[]>([])
 const reload = async () => {
   const response = await fetch('/api/admin/rsvps', {
     headers: {
-      'Authorization': props.password,
-    }
+      Authorization: props.password,
+    },
   })
   rsvps.value = await response.json()
 }
@@ -28,7 +28,10 @@ reload()
       </tr>
     </thead>
     <tbody>
-      <tr v-for="rsvp in rsvps" :key="rsvp.id">
+      <tr
+        v-for="rsvp in rsvps"
+        :key="rsvp.id"
+      >
         <td>{{ rsvp.date }}</td>
         <td>{{ rsvp.name }}</td>
         <td>{{ rsvp.email }}</td>

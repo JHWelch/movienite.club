@@ -10,7 +10,7 @@ export default class RsvpController {
     private firestore: FirestoreAdapter,
   ) {}
 
-  index = async (req: Request, res: Response): Promise<void> => {
+  index = async (_req: Request, res: Response): Promise<void> => {
     const rsvps = await this.firestore.getRsvps(today())
 
     res.status(200).json(rsvps.map(rsvp => rsvp.toDto()))

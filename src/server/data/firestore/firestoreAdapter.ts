@@ -15,7 +15,7 @@ import { randomUUID } from 'crypto'
 import { DateTime } from 'luxon'
 import { CHICAGO } from '@server/config/tz'
 import { Rsvp } from '@server/models/rsvp'
-import { timestampFromString } from '../dateUtils'
+import { timestampFromString } from '@server/data/dateUtils'
 
 export default class FirestoreAdapter {
   static readonly globalsCollectionName = 'globals'

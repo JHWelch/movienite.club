@@ -27,7 +27,7 @@ import { RichText } from '@shared/dtos'
 import { DateTime } from 'luxon'
 import { TZ } from '@server/config/tz'
 import MockDate from 'mockdate'
-import { timestampFromString } from '../dateUtils'
+import { timestampFromString } from '@server/data/dateUtils'
 
 vi.mock('firebase-admin/app')
 vi.mock('firebase-admin/firestore')

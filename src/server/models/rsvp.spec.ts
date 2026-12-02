@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Rsvp } from './rsvp'
+import { Rsvp } from '@server/models/rsvp'
 import { timestampFromString } from '@server/data/dateUtils'
 import { DateTime } from 'luxon'
 

@@ -1,5 +1,5 @@
 import { RsvpDto } from '@shared/dtos'
-import Factory from './factory'
+import Factory from '@client/__tests__/utils/factories/factory'
 
 export default class RsvpFactory extends Factory<RsvpDto> {
   protected state: RsvpDto = {

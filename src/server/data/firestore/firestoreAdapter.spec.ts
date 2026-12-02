@@ -27,6 +27,7 @@ import { RichText } from '@shared/dtos'
 import { DateTime } from 'luxon'
 import { TZ } from '@server/config/tz'
 import MockDate from 'mockdate'
+import { timestampFromString } from '@server/data/dateUtils'
 
 vi.mock('firebase-admin/app')
 vi.mock('firebase-admin/firestore')
@@ -528,6 +529,49 @@ describe('deleteUser', () => {
   })
 })
 
+describe('getRsvps', () => {
+  it('returns all the upcoming RSVPs, sorted by event ascending', async () => {
+    const date1 = DateTime.fromSQL('2023-01-02')
+    const date2 = DateTime.fromSQL('2023-01-03')
+    const rsvps = [
+      {
+        id: 'rsvp1',
+        event: '2023-01-02',
+        name: 'Test User 1',
+        email: 'test1@example.com',
+      },
+      {
+        id: 'rsvp2',
+        event: '2023-01-03',
+        name: 'Test User 2',
+        email: 'test2@example.com',
+      },
+    ]
+    FirebaseMock.mockGetRsvps(rsvps)
+
+    const results = await firestore.getRsvps('2023-01-01')
+
+    expect(results).toMatchObject([
+      {
+        ...rsvps[0],
+        date: date1,
+      },
+      {
+        ...rsvps[1],
+        date: date2,
+      },
+    ])
+    expect(query).toHaveBeenCalledWith(
+      { firestore: { firestore: 'firestore' }, collectionPath: 'rsvps' },
+      {
+        fieldPath: 'date',
+        opStr: '>=',
+        value: timestampFromString('2023-01-01'),
+      },
+    )
+  })
+})
+
 describe('createRsvp', () => {
   it('creates an rsvp in firestore', async () => {
     await firestore.createRsvp(
@@ -540,6 +584,7 @@ describe('createRsvp', () => {
       FirebaseMock.mockCollection('rsvps'),
       {
         event: '2023-01-01',
+        date: timestampFromString('2023-01-01'),
         name: 'test name',
         email: 'test@example.com',
         createdAt: expect.any(Timestamp),

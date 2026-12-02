@@ -6,6 +6,7 @@ import { jsonHeaders } from '@client/data/headers'
 import { ErrorBag } from '@client/types'
 import LoadingIcon from '@components/icons/LoadingIcon.vue'
 import { notifications } from '@client/state/notificationState'
+import Button from '@components/buttons/Button.vue'
 type AddMovieFormData = MovieSearchInputData & {
   watchWhere: Array<string>
 }
@@ -56,7 +57,7 @@ const movieInput = ref<InstanceType<typeof MovieSearchInput> | null>(null)
 </script>
 <template>
   <form
-    class="p-3 space-y-2 border-4 border-black border-double"
+    class="flex flex-col space-y-2 border-4 border-black border-double"
     @submit.prevent="submit"
   >
     <h2 class="font-semibold">
@@ -95,9 +96,7 @@ const movieInput = ref<InstanceType<typeof MovieSearchInput> | null>(null)
       <span>UHD</span>
     </label>
 
-    <button
-      type="button"
-      class="inline-flex justify-center w-full text-xl font-semibold sm:col-start-2 disabled:cursor-not-allowed disabled:opacity-50"
+    <Button
       :disabled="submitting || !formData.id"
       @click="submit()"
     >
@@ -113,6 +112,6 @@ const movieInput = ref<InstanceType<typeof MovieSearchInput> | null>(null)
 
         <span class="ml-2">Submitting...</span>
       </span>
-    </button>
+    </Button>
   </form>
 </template>

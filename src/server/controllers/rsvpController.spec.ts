@@ -13,6 +13,7 @@ import { DateTime } from 'luxon'
 import { TMDB_POSTER_URL } from '@server/data/tmdb/constants'
 import { TZ } from '@server/config/tz'
 import MockDate from 'mockdate'
+import { timestampFromString } from '@server/data/dateUtils'
 
 const { res, mockClear } = getMockRes()
 
@@ -21,7 +22,7 @@ vi.mock('firebase-admin/firestore')
 beforeEach(() => {
   vi.clearAllMocks()
   mockClear()
-  MockDate.set('2021-01-01')
+  MockDate.set('2021-01-01T18:00:00.000Z')
 })
 
 const mockBody = ({
@@ -33,6 +34,44 @@ const mockBody = ({
   email?: any // eslint-disable-line @typescript-eslint/no-explicit-any
   reminders?: any // eslint-disable-line @typescript-eslint/no-explicit-any
 } = {}) => ({ name, email, reminders })
+
+describe('index', () => {
+  let req: Request
+  let firestore: FirestoreAdapter
+
+  beforeEach(() => {
+    firestore = new FirestoreAdapter(mockConfig())
+    req = getMockReq()
+  })
+
+  it('should return a list of RSVPs', async () => {
+    const rsvps = [
+      {
+        id: 'rsvp1',
+        event: '2023-01-01',
+        name: 'Test User 1',
+        email: 'test1@example.com',
+      },
+      {
+        id: 'rsvp2',
+        event: '2023-01-02',
+        name: 'Test User 2',
+        email: 'test2@example.com',
+      },
+    ]
+    FirebaseMock.mockGetRsvps(rsvps)
+
+    const getRsvps = vi.spyOn(firestore, 'getRsvps')
+    await new RsvpController(firestore).index(req, res)
+
+    expect(getRsvps).toHaveBeenCalledWith('2021-01-01')
+    expect(res.status).toHaveBeenCalledWith(200)
+    expect(res.json).toHaveBeenCalledWith(rsvps.map(rsvp => ({
+      ...rsvp,
+      date: rsvp.event,
+    })))
+  })
+})
 
 describe('store', () => {
   let firestoreAdapter: FirestoreAdapter
@@ -114,6 +153,7 @@ describe('store', () => {
           event: '2021-01-01',
           name: 'test name',
           email: 'test@example.com',
+          date: timestampFromString('2021-01-01'),
           createdAt: expect.any(Timestamp),
         },
       )
@@ -187,6 +227,7 @@ describe('store', () => {
               event: '2021-01-01',
               name: 'test name',
               email: 'test@example.com',
+              date: timestampFromString('2021-01-01'),
               createdAt: expect.any(Timestamp),
             },
           )
@@ -224,6 +265,7 @@ describe('store', () => {
               event: '2021-01-01',
               name: 'test name',
               email: 'test@example.com',
+              date: timestampFromString('2021-01-01'),
               createdAt: expect.any(Timestamp),
             },
           )
@@ -261,6 +303,7 @@ describe('store', () => {
               event: '2021-01-01',
               name: 'test name',
               email: 'test@example.com',
+              date: timestampFromString('2021-01-01'),
               createdAt: expect.any(Timestamp),
             },
           )
@@ -304,6 +347,7 @@ describe('store', () => {
             event: '2021-01-01',
             name: 'test name',
             email: null,
+            date: timestampFromString('2021-01-01'),
             createdAt: expect.any(Timestamp),
           },
         )

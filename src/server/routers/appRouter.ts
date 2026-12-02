@@ -58,6 +58,7 @@ export default function createAppRouter (
   router.get('/events/:eventId/event', eventEventController.show)
 
   router.post('/api/admin/discord', adminTestController.discordWebhook)
+  router.get('/api/admin/rsvps', rsvpController.index)
 
   return router
 }

@@ -8,6 +8,7 @@ import { CacheEventsOutput } from '@shared/dtos'
 import { computed, ref } from 'vue'
 import Button from '@client/components/buttons/Button.vue'
 import TestWebhook from '@client/components/admin/TestWebhook.vue'
+import Rsvps from '@client/components/admin/Rsvps.vue'
 
 const cacheEventsLoading = ref<boolean>(false)
 const cacheEventsOutput = ref<CacheEventsOutput | null>(null)
@@ -120,6 +121,8 @@ const displayNewLastUpdated = computed(
             <AddMovie />
 
             <TestWebhook :password="password" />
+
+            <Rsvps :password="password" />
           </div>
 
           <div

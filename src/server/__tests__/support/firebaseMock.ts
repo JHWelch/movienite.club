@@ -10,6 +10,7 @@ import { Movie } from '@server/models/movie'
 import { RichText } from '@shared/dtos'
 import { DateTime } from 'luxon'
 import { TZ } from '@server/config/tz'
+import { timestampFromString } from '@server/data/dateUtils'
 
 export class FirebaseMock {
   static mockGetGlobal<AppDataType> (
@@ -19,6 +20,20 @@ export class FirebaseMock {
     documentGet.mockImplementation(() => ({
       data: () => (value ? { value } : undefined),
       exists: Boolean(value),
+    }))
+  }
+
+  static mockGetRsvps (rsvps: FirebaseRsvp[] = []) {
+    queryGet.mockImplementation(() => ({
+      docs: rsvps.map((rsvp) => ({
+        data: () => ({
+          id: rsvp.id,
+          name: rsvp.name,
+          email: rsvp.email,
+          date: timestampFromString(rsvp.event),
+          event: rsvp.event,
+        }),
+      })),
     }))
   }
 
@@ -171,4 +186,11 @@ export type FirebaseEventConstructor = {
   movies?: Movie[]
   lastEditedTime?: DateTime|string
   submittedBy?: string | null
+}
+
+export type FirebaseRsvp = {
+  id: string
+  event: string
+  name: string
+  email: string
 }

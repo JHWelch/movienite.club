@@ -3,11 +3,18 @@ import FirestoreAdapter from '@server/data/firestore/firestoreAdapter'
 import { z } from 'zod'
 import { validate } from '@server/helpers/validation'
 import { Event } from '@server/models/event'
+import { today } from '@server/data/dateUtils'
 
 export default class RsvpController {
   constructor (
     private firestore: FirestoreAdapter,
   ) {}
+
+  index = async (_req: Request, res: Response): Promise<void> => {
+    const rsvps = await this.firestore.getRsvps(today())
+
+    res.status(200).json(rsvps.map(rsvp => rsvp.toDto()))
+  }
 
   store = async (req: Request, res: Response): Promise<void> => {
     if (!this.validate(req, res)) return

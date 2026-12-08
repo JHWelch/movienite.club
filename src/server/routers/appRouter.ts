@@ -30,7 +30,7 @@ export default function createAppRouter (
   const calendarController = new CalendarController(config)
   const cronController = new CronController(config, discord, firestore)
   const movieController = new MovieController(notion, tmdb)
-  const rsvpController = new RsvpController(firestore)
+  const rsvpController = new RsvpController(config, firestore)
   const subscriptionController = new SubscriptionController(firestore)
   const suggestionController = new SuggestionController(notion, tmdb)
   const eventController = new EventController(firestore)

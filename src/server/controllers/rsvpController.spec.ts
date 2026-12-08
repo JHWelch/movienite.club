@@ -168,7 +168,7 @@ describe('store', () => {
         {
           to: 'ADMIN_EMAIL@example.com',
           message: {
-            subject: 'TNMC RSVP: test name',
+            subject: 'MovieNite.Club RSVP: test name',
             text: 'test name has RSVPed for 2021-01-01\n\nEmail: test@example.com',
             html: '<p>test name has RSVPed for 2021-01-01<p><ul><li>Email: test@example.com</li></ul>',
           },
@@ -362,7 +362,7 @@ describe('store', () => {
           {
             to: 'ADMIN_EMAIL@example.com',
             message: {
-              subject: 'TNMC RSVP: test name',
+              subject: 'MovieNite.Club RSVP: test name',
               text: 'test name has RSVPed for 2021-01-01\n\nEmail: None',
               html: '<p>test name has RSVPed for 2021-01-01<p><ul><li>Email: None</li></ul>',
             },

@@ -67,7 +67,7 @@ export default class RsvpController {
     eventId: string,
     email: string,
   ): Promise<void> => this.firestore.sendEmail(this.firestore.adminEmail, {
-    subject: `TNMC RSVP: ${name}`,
+    subject: `MovieNite.Club RSVP: ${name}`,
     text: `${name} has RSVPed for ${eventId}\n\nEmail: ${email ?? 'None'}`,
     html: `<p>${name} has RSVPed for ${eventId}<p><ul><li>Email: ${email ?? 'None'}</li></ul>`,
   })

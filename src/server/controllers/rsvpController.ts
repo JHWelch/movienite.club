@@ -4,9 +4,11 @@ import { z } from 'zod'
 import { validate } from '@server/helpers/validation'
 import { Event } from '@server/models/event'
 import { today } from '@server/data/dateUtils'
+import Config from '@server/config/config'
 
 export default class RsvpController {
   constructor (
+    private config: Config,
     private firestore: FirestoreAdapter,
   ) {}
 
@@ -67,9 +69,9 @@ export default class RsvpController {
     eventId: string,
     email: string,
   ): Promise<void> => this.firestore.sendEmail(this.firestore.adminEmail, {
-    subject: `TNMC RSVP: ${name}`,
+    subject: `MovieNite.Club RSVP: ${name}`,
     text: `${name} has RSVPed for ${eventId}\n\nEmail: ${email ?? 'None'}`,
-    html: `<p>${name} has RSVPed for ${eventId}<p><ul><li>Email: ${email ?? 'None'}</li></ul>`,
+    html: `<p>${name} has RSVPed for ${eventId}<p><ul><li>Email: ${email ?? 'None'}</li></ul><p><a href="${this.config.url('admin')}">View all RSVPs</a></p>`,
   })
 
   private sendConfirmation = async (

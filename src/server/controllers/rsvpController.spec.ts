@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { getMockReq, getMockRes } from '@tests/support/expressMocks'
 import { Timestamp, collectionAdd, documentSet } from '@mocks/firebase-admin/firestore'
 import { FirebaseMock } from '@tests/support/firebaseMock'
-import FirestoreAdapter from '@server/data/firestore/firestoreAdapter'
+import firestore from '@server/data/firestore/firestore'
 import { mockConfig } from '@tests/support/mockConfig'
 import { Request } from 'express'
 import { Event } from '@server/models/event'
@@ -14,6 +14,8 @@ import { TMDB_POSTER_URL } from '@server/data/tmdb/constants'
 import { TZ } from '@server/config/tz'
 import MockDate from 'mockdate'
 import { timestampFromString } from '@server/data/dateUtils'
+import Config from '@server/config/config'
+import FirestoreAdapter from '@server/data/firestore/firestoreAdapter'
 
 const { res, mockClear } = getMockRes()
 
@@ -35,12 +37,18 @@ const mockBody = ({
   reminders?: any // eslint-disable-line @typescript-eslint/no-explicit-any
 } = {}) => ({ name, email, reminders })
 
+let config: Config
+let firestore: FirestoreAdapter
+
+beforeEach(() => {
+  config = mockConfig()
+  firestore = new FirestoreAdapter(config)
+})
+
 describe('index', () => {
   let req: Request
-  let firestore: FirestoreAdapter
 
   beforeEach(() => {
-    firestore = new FirestoreAdapter(mockConfig())
     req = getMockReq()
   })
 
@@ -62,7 +70,7 @@ describe('index', () => {
     FirebaseMock.mockGetRsvps(rsvps)
 
     const getRsvps = vi.spyOn(firestore, 'getRsvps')
-    await new RsvpController(firestore).index(req, res)
+    await new RsvpController(config, firestore).index(req, res)
 
     expect(getRsvps).toHaveBeenCalledWith('2021-01-01')
     expect(res.status).toHaveBeenCalledWith(200)
@@ -74,13 +82,8 @@ describe('index', () => {
 })
 
 describe('store', () => {
-  let firestoreAdapter: FirestoreAdapter
   let req: Request
   let event: Event
-
-  beforeEach(() => {
-    firestoreAdapter = new FirestoreAdapter(mockConfig())
-  })
 
   describe('has correct event', () => {
     beforeEach(() => {
@@ -144,7 +147,7 @@ describe('store', () => {
     })
 
     it('submits the form', async () => {
-      await new RsvpController(firestoreAdapter).store(req, res)
+      await new RsvpController(config, firestore).store(req, res)
 
       expect(res.status).toHaveBeenCalledWith(201)
       expect(collectionAdd).toHaveBeenCalledWith(
@@ -160,7 +163,7 @@ describe('store', () => {
     })
 
     it('sends an email to admins', async () => {
-      await new RsvpController(firestoreAdapter).store(req, res)
+      await new RsvpController(config, firestore).store(req, res)
 
       expect(res.status).toHaveBeenCalledWith(201)
       expect(collectionAdd).toHaveBeenCalledWith(
@@ -168,16 +171,16 @@ describe('store', () => {
         {
           to: 'ADMIN_EMAIL@example.com',
           message: {
-            subject: 'TNMC RSVP: test name',
+            subject: 'MovieNite.Club RSVP: test name',
             text: 'test name has RSVPed for 2021-01-01\n\nEmail: test@example.com',
-            html: '<p>test name has RSVPed for 2021-01-01<p><ul><li>Email: test@example.com</li></ul>',
+            html: '<p>test name has RSVPed for 2021-01-01<p><ul><li>Email: test@example.com</li></ul><p><a href="http://APP_URL.example.com/admin">View all RSVPs</a></p>',
           },
         },
       )
     })
 
     it('sends a confirmation email to the user', async () => {
-      await new RsvpController(firestoreAdapter).store(req, res)
+      await new RsvpController(config, firestore).store(req, res)
 
       expect(res.status).toHaveBeenCalledWith(201)
       expect(collectionAdd).toHaveBeenCalledWith(
@@ -218,7 +221,7 @@ describe('store', () => {
         })
 
         it('submits the form', async () => {
-          await new RsvpController(firestoreAdapter).store(req, res)
+          await new RsvpController(config, firestore).store(req, res)
 
           expect(res.status).toHaveBeenCalledWith(201)
           expect(collectionAdd).toHaveBeenCalledWith(
@@ -234,7 +237,7 @@ describe('store', () => {
         })
 
         it('creates a new user with reminders enabled', async () => {
-          await new RsvpController(firestoreAdapter).store(req, res)
+          await new RsvpController(config, firestore).store(req, res)
 
           expect(collectionAdd).toHaveBeenCalledWith(
             FirebaseMock.mockCollection('users'),
@@ -256,7 +259,7 @@ describe('store', () => {
         })
 
         it('submits the form', async () => {
-          await new RsvpController(firestoreAdapter).store(req, res)
+          await new RsvpController(config, firestore).store(req, res)
 
           expect(res.status).toHaveBeenCalledWith(201)
           expect(collectionAdd).toHaveBeenCalledWith(
@@ -272,7 +275,7 @@ describe('store', () => {
         })
 
         it('updates the user to be subscribed', async () => {
-          await new RsvpController(firestoreAdapter).store(req, res)
+          await new RsvpController(config, firestore).store(req, res)
 
           expect(documentSet).toHaveBeenCalledWith(
             FirebaseMock.mockDoc('users', 'id'),
@@ -294,7 +297,7 @@ describe('store', () => {
         })
 
         it('submits the form', async () => {
-          await new RsvpController(firestoreAdapter).store(req, res)
+          await new RsvpController(config, firestore).store(req, res)
 
           expect(res.status).toHaveBeenCalledWith(201)
           expect(collectionAdd).toHaveBeenCalledWith(
@@ -310,7 +313,7 @@ describe('store', () => {
         })
 
         it('does not update users', async () => {
-          await new RsvpController(firestoreAdapter).store(req, res)
+          await new RsvpController(config, firestore).store(req, res)
 
           expect(documentSet).not.toHaveBeenCalled()
         })
@@ -323,7 +326,7 @@ describe('store', () => {
       })
 
       it('should return a 422', async () => {
-        await new RsvpController(firestoreAdapter).store(req, res)
+        await new RsvpController(config, firestore).store(req, res)
 
         expect(res.status).toHaveBeenCalledWith(422)
         expect(res.json).toHaveBeenCalledWith({
@@ -338,7 +341,7 @@ describe('store', () => {
       })
 
       it('submits the form', async () => {
-        await new RsvpController(firestoreAdapter).store(req, res)
+        await new RsvpController(config, firestore).store(req, res)
 
         expect(res.status).toHaveBeenCalledWith(201)
         expect(collectionAdd).toHaveBeenCalledWith(
@@ -354,7 +357,7 @@ describe('store', () => {
       })
 
       it('sends an email to admins', async () => {
-        await new RsvpController(firestoreAdapter).store(req, res)
+        await new RsvpController(config, firestore).store(req, res)
 
         expect(res.status).toHaveBeenCalledWith(201)
         expect(collectionAdd).toHaveBeenCalledWith(
@@ -362,16 +365,16 @@ describe('store', () => {
           {
             to: 'ADMIN_EMAIL@example.com',
             message: {
-              subject: 'TNMC RSVP: test name',
+              subject: 'MovieNite.Club RSVP: test name',
               text: 'test name has RSVPed for 2021-01-01\n\nEmail: None',
-              html: '<p>test name has RSVPed for 2021-01-01<p><ul><li>Email: None</li></ul>',
+              html: '<p>test name has RSVPed for 2021-01-01<p><ul><li>Email: None</li></ul><p><a href="http://APP_URL.example.com/admin">View all RSVPs</a></p>',
             },
           },
         )
       })
 
       it('does not send an email to the user', async () => {
-        await new RsvpController(firestoreAdapter).store(req, res)
+        await new RsvpController(config, firestore).store(req, res)
 
         expect(res.status).toHaveBeenCalledWith(201)
         expect(collectionAdd).toHaveBeenCalledTimes(2) // rsvp and admin email
@@ -381,7 +384,7 @@ describe('store', () => {
         it('should return a 422', async () => {
           req.body.reminders = true
 
-          await new RsvpController(firestoreAdapter).store(req, res)
+          await new RsvpController(config, firestore).store(req, res)
 
           expect(res.status).toHaveBeenCalledWith(422)
           expect(res.json).toHaveBeenCalledWith({
@@ -397,7 +400,7 @@ describe('store', () => {
       })
 
       it('should return a 422', async () => {
-        await new RsvpController(firestoreAdapter).store(req, res)
+        await new RsvpController(config, firestore).store(req, res)
 
         expect(res.status).toHaveBeenCalledWith(422)
         expect(res.json).toHaveBeenCalledWith({
@@ -412,7 +415,7 @@ describe('store', () => {
       })
 
       it('should return a 422', async () => {
-        await new RsvpController(firestoreAdapter).store(req, res)
+        await new RsvpController(config, firestore).store(req, res)
 
         expect(res.status).toHaveBeenCalledWith(422)
         expect(res.json).toHaveBeenCalledWith({
@@ -427,7 +430,7 @@ describe('store', () => {
       })
 
       it('should return a 422', async () => {
-        await new RsvpController(firestoreAdapter).store(req, res)
+        await new RsvpController(config, firestore).store(req, res)
 
         expect(res.status).toHaveBeenCalledWith(422)
         expect(res.json).toHaveBeenCalledWith({
@@ -448,7 +451,7 @@ describe('store', () => {
     })
 
     it('should return a 404', async () => {
-      await new RsvpController(firestoreAdapter).store(req, res)
+      await new RsvpController(config, firestore).store(req, res)
 
       expect(res.status).toHaveBeenCalledWith(404)
       expect(res.json).toHaveBeenCalledWith({

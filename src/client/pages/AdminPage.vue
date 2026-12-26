@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Info from '@client/components/admin/Info.vue'
 import FormInput from '@client/components/form/FormInput.vue'
 import AddMovie from '@client/components/admin/AddMovie.vue'
 import { jsonHeaders } from '@client/data/headers'
@@ -9,6 +8,7 @@ import { computed, ref } from 'vue'
 import Button from '@client/components/buttons/Button.vue'
 import TestWebhook from '@client/components/admin/TestWebhook.vue'
 import Rsvps from '@client/components/admin/Rsvps.vue'
+import EventsMeta from '@client/components/admin/EventsMeta.vue'
 
 const cacheEventsLoading = ref<boolean>(false)
 const cacheEventsOutput = ref<CacheEventsOutput | null>(null)
@@ -92,31 +92,12 @@ const displayNewLastUpdated = computed(
               />
             </Button>
 
-            <div class="flex w-full">
-              <div class="grid w-full grid-cols-2 gap-4">
-                <Info
-                  title="Events Cached"
-                  :value="cacheEventsOutput.updatedEvents.toString()"
-                />
-
-                <Info
-                  title="Movies Populated"
-                  :value="cacheEventsOutput.tmdbMoviesSynced.length.toString()"
-                />
-
-                <Info
-                  title="Previous Last Updated"
-                  :value="displayPreviousLastUpdated"
-                  :style="'large'"
-                />
-
-                <Info
-                  title="Current Last Updated"
-                  :value="displayNewLastUpdated"
-                  :style="'large'"
-                />
-              </div>
-            </div>
+            <EventsMeta
+              :events-cached="cacheEventsOutput.updatedEvents.toString()"
+              :movies-populated="cacheEventsOutput.tmdbMoviesSynced.length.toString()"
+              :display-previous-last-updated="displayPreviousLastUpdated"
+              :display-new-last-updated="displayNewLastUpdated"
+            />
 
             <AddMovie />
 

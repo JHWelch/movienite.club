@@ -52,7 +52,7 @@ export default class NotionAdapter {
     return Movie.fromNotion(record)
   }
 
-  async getEvent (date: string): Promise<Event | null> {
+  async getEventByDate (date: string): Promise<Event | null> {
     const records = await this.#notion.dataSources.query({
       data_source_id: this.#eventDatabaseId,
       filter: {

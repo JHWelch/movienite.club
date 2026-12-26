@@ -133,7 +133,7 @@ describe('getMovieByTmdbId', () => {
   })
 })
 
-describe('getEvent', () => {
+describe('getEventByDate', () => {
   beforeEach(() => {
     process.env = {
       NOTION_TOKEN: 'NOTION_TOKEN',
@@ -157,7 +157,7 @@ describe('getEvent', () => {
     })
 
     it('should return the event', async () => {
-      const event = await notion.getEvent('2021-01-01')
+      const event = await notion.getEventByDate('2021-01-01')
 
       expect(event).toMatchObject({
         date: DateTime.fromISO('2021-01-01', TZ),
@@ -180,7 +180,7 @@ describe('getEvent', () => {
     })
 
     it('should throw an error', async () => {
-      await expect(notion.getEvent('2021-01-01'))
+      await expect(notion.getEventByDate('2021-01-01'))
         .rejects.toThrow('Page was not successfully retrieved')
     })
   })

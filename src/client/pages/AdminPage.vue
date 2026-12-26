@@ -67,7 +67,7 @@ const displayNewLastUpdated = computed(
 
 <template>
   <div class="flex flex-col items-center w-full">
-    <div class="max-w-4xl py-10">
+    <div class="max-w-4xl py-10 md:max-w-none">
       <div class="flex flex-col items-center px-4 py-5 md:px-8">
         <h1 class="text-2xl font-semibold">
           Admin
@@ -78,32 +78,38 @@ const displayNewLastUpdated = computed(
             v-if="cacheEventsOutput"
             class="flex flex-col space-y-4"
           >
-            <Button
-              :disabled="cacheEventsLoading"
-              @click="() => cacheEvents()"
-            >
-              <span>
-                {{ cacheEventsLoading ? 'Syncing Events' : 'Sync Events' }}
-              </span>
+            <div class="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-4">
+              <div class="flex flex-col space-y-4">
+                <Button
+                  :disabled="cacheEventsLoading"
+                  @click="() => cacheEvents()"
+                >
+                  <span>
+                    {{ cacheEventsLoading ? 'Syncing Events' : 'Sync Events' }}
+                  </span>
 
-              <ArrowPathIcon
-                v-if="cacheEventsLoading"
-                class="w-6 h-6 animate-spin"
-              />
-            </Button>
+                  <ArrowPathIcon
+                    v-if="cacheEventsLoading"
+                    class="w-6 h-6 animate-spin"
+                  />
+                </Button>
 
-            <EventsMeta
-              :events-cached="cacheEventsOutput.updatedEvents.toString()"
-              :movies-populated="cacheEventsOutput.tmdbMoviesSynced.length.toString()"
-              :display-previous-last-updated="displayPreviousLastUpdated"
-              :display-new-last-updated="displayNewLastUpdated"
-            />
+                <EventsMeta
+                  :events-cached="cacheEventsOutput.updatedEvents.toString()"
+                  :movies-populated="cacheEventsOutput.tmdbMoviesSynced.length.toString()"
+                  :display-previous-last-updated="displayPreviousLastUpdated"
+                  :display-new-last-updated="displayNewLastUpdated"
+                />
+              </div>
 
-            <AddMovie />
+              <div class="md:min-w-80">
+                <AddMovie />
+
+                <Rsvps :password="password" />
+              </div>
+            </div>
 
             <TestWebhook :password="password" />
-
-            <Rsvps :password="password" />
           </div>
 
           <div

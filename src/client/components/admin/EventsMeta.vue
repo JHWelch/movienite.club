@@ -5,7 +5,7 @@ const {
   eventsCached,
   moviesPopulated,
   displayPreviousLastUpdated,
-  displayNewLastUpdated
+  displayNewLastUpdated,
 } = defineProps<{
   eventsCached: string
   moviesPopulated: string

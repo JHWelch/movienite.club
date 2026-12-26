@@ -49,6 +49,7 @@ const submit = async () => {
     <Button
       type="submit"
       class="min-w-full"
+      size="small"
     >
       Test Webhook
     </Button>

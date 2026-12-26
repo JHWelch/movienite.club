@@ -19,7 +19,11 @@ const reload = async () => {
 reload()
 </script>
 <template>
-  <table>
+  <h2 class="font-semibold">
+    RSVPs
+  </h2>
+
+  <table class="w-full p-2 border min-w-60">
     <thead>
       <tr>
         <th>Date</th>

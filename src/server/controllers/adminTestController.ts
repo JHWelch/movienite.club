@@ -37,7 +37,7 @@ export default class AdminTestController {
       return
     }
 
-    this.discord.eventPoll(events)
+    await this.discord.eventPoll(events)
 
     res.sendStatus(204)
   }

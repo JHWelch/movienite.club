@@ -8,7 +8,7 @@ import { FirestoreEvent } from '@server/data/firestore/firestoreTypes'
 import { RichText, EventDto } from '@shared/dtos'
 import { timeStringAsMinutes } from '@server/helpers/timeStrings'
 import { DateTime } from 'luxon'
-import { CHICAGO, TZ } from '@server/config/tz'
+import { TZ } from '@server/config/tz'
 
 export type EventConstructor = {
   id: string
@@ -88,7 +88,7 @@ export class Event {
   }
 
   displayDate (): string {
-    return this.date.toFormat('EEEE, LLLL d')
+    return this.date?.toFormat('EEEE, LLLL d') ?? ''
   }
 
   setMovies (movies: Movie[]): Event {
@@ -121,7 +121,7 @@ export class Event {
     return {
       id: this.id,
       theme: this.theme,
-      date: Timestamp.fromDate(this.date.toJSDate()),
+      date: Timestamp.fromDate(this.dateRequired.toJSDate()),
       movies: this.movies.map((movie) => movie.toFirebaseDTO()),
       slug: this.slug,
       isSkipped: this.isSkipped,
@@ -134,15 +134,15 @@ export class Event {
   }
 
   get dateString (): string {
-    return this.date.toISODate() ?? ''
+    return this.date?.toISODate() ?? ''
   }
 
   get monthDayDisplayDate (): string {
-    return this.date.toFormat('M/d')
+    return this.date?.toFormat('M/d') ?? ''
   }
 
   get isPast (): boolean {
-    return this.date < DateTime.now()
+    return this.date ? this.date < DateTime.now() : false
   }
 
   get totalLength (): number {
@@ -173,7 +173,7 @@ export class Event {
 
     const minutes = timeStringAsMinutes(firstTime?.time ?? '6:00 PM')
 
-    return this.date.plus({ minutes: minutes - 30 })
+    return this.dateRequired.plus({ minutes: minutes - 30 })
   }
 
   get rsvpUrl (): string {
@@ -186,6 +186,14 @@ export class Event {
 
   private sumLengths (movies: Movie[]): number {
     return movies.reduce((total, movie) => (movie.length ?? 0) + total, 0)
+  }
+
+  private get dateRequired (): DateTime {
+    if (!this.date) {
+      throw new Error('Event date is not set')
+    }
+
+    return this.date
   }
 
   private static parseLastUpdated (properties: EventProperties): DateTime {

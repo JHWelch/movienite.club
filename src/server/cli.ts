@@ -28,7 +28,7 @@ const run = async () => {
   }
 
   for (const event of events) {
-    const WatchedDate = event.date.toISODate()
+    const WatchedDate = event.date?.toISODate() ?? ''
     const tags = wrap(event.tags.concat('movie night').join(', '))
 
     for (const movie of event.movies) {

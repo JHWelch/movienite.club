@@ -285,10 +285,13 @@ export class NotionEvent {
     })
   }
 
-  static demo = () => new NotionEvent({
+  static demo = (
+    overrides: Partial<NotionEventConstructor> = {},
+  ) => new NotionEvent({
     id: 'eventId',
     theme: 'eventTheme',
     date: '2024-06-01',
+    ...overrides,
   })
 }
 

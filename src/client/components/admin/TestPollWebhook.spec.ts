@@ -14,7 +14,7 @@ describe('submit', () => {
   })
 
   beforeEach(async () => {
-    fetchMock.mockGlobal().route('/api/admin/discord-poll', {})
+    fetchMock.mockGlobal().route('/api/admin/discord/poll', {})
 
     wrapper = mount(TestPollWebhook, {
       props: {
@@ -29,7 +29,7 @@ describe('submit', () => {
     wrapper.find('form').trigger('submit')
     await flushPromises()
 
-    expect({ fetchMock }).toHavePosted('/api/admin/discord-poll', {
+    expect({ fetchMock }).toHavePosted('/api/admin/discord/poll', {
       body: {
         eventIds: [
           '760c1c0b153d4391ac8f4ea29a1a828f',

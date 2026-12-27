@@ -10,7 +10,7 @@ const props = defineProps<{
 }>()
 
 const submit = async () => {
-  const response = await fetch('/api/admin/discord-poll', {
+  const response = await fetch('/api/admin/discord/poll', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

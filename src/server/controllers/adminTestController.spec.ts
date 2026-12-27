@@ -130,10 +130,10 @@ describe('discordPoll', () => {
       expect(url).toBe('https://DISCORD_WEBHOOK')
       expect(options?.method).toBe('POST')
       expect(options?.headers).toEqual({ 'Content-Type': 'application/json' })
-      expect(response.poll.question).toBe('What theme should be choose next week?')
+      expect(response.poll.question.text).toBe('What theme should be choose next week?')
       expect(response.poll.answers).toEqual([
-        { text: 'Event 1' },
-        { text: 'Event 2' },
+        { poll_media: { text: 'Event 1' } },
+        { poll_media: { text: 'Event 2' } },
       ])
 
       return Promise.resolve(new Response(null, { status: 204 }))

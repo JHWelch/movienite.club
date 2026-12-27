@@ -104,3 +104,37 @@ describe('eventReminder', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })
+
+describe('eventPoll', () => {
+  it('will send a poll to Discord with all the passed events', async () => {
+    const fetchMock = mockFetch()
+    const events = [
+      new EventFactory().make({
+        theme: 'Event 1',
+        date: DateTime.fromISO('2024-06-01T20:00:00Z'),
+      }),
+      new EventFactory().make({
+        theme: 'Event 2',
+        date: DateTime.fromISO('2024-06-02T20:00:00Z'),
+      }),
+    ]
+
+    fetchMock.mockImplementationOnce((url, options) => {
+      const response = JSON.parse(options?.body?.toString() ?? '')
+      expect(url).toBe('https://DISCORD_WEBHOOK')
+      expect(options?.method).toBe('POST')
+      expect(options?.headers).toEqual({ 'Content-Type': 'application/json' })
+      expect(response.poll.question).toBe('What theme should be choose next week?')
+      expect(response.poll.answers).toEqual([
+        { text: 'Event 1' },
+        { text: 'Event 2' },
+      ])
+
+      return Promise.resolve(new Response(null, { status: 204 }))
+    })
+
+    await discordAdapter.eventPoll(events)
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+})

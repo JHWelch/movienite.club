@@ -34,6 +34,21 @@ export default class DiscordAdapter {
     })
   }
 
+  eventPoll = async (events: Event[]): Promise<void> => {
+    const payload = {
+      poll: {
+        question: 'What theme should be choose next week?',
+        answers: events.map((event) => ({ text: event.theme })),
+      },
+    }
+
+    await fetch(this.config.discordWebhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+  }
+
   _movieListItem = (movie: Movie): string => {
     const { showingUrl, theaterName, time, title } = movie
 

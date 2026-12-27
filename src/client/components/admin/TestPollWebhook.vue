@@ -42,7 +42,7 @@ const submit = async () => {
     <input
       v-model="eventIds"
       type="text"
-      placeholder="Event date"
+      placeholder="Event ids"
       class="w-full p-2 border-2 border-black rounded-md"
     >
 
@@ -51,7 +51,7 @@ const submit = async () => {
       class="min-w-full"
       size="small"
     >
-      Test Webhook
+      Test Poll Webhook
     </Button>
   </form>
 </template>

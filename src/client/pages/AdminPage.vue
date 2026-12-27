@@ -9,6 +9,7 @@ import Button from '@client/components/buttons/Button.vue'
 import TestWebhook from '@client/components/admin/TestWebhook.vue'
 import Rsvps from '@client/components/admin/Rsvps.vue'
 import EventsMeta from '@client/components/admin/EventsMeta.vue'
+import TestPollWebhook from '@client/components/admin/TestPollWebhook.vue'
 
 const cacheEventsLoading = ref<boolean>(false)
 const cacheEventsOutput = ref<CacheEventsOutput | null>(null)
@@ -109,7 +110,11 @@ const displayNewLastUpdated = computed(
               </div>
             </div>
 
-            <TestWebhook :password="password" />
+            <div class="flex flex-col md:flex-row">
+              <TestWebhook :password="password" />
+
+              <TestPollWebhook :password="password" />
+            </div>
           </div>
 
           <div

@@ -3,6 +3,8 @@ import {
   RichTextItemResponse,
 } from '@notionhq/client/build/src/api-endpoints'
 import { Movie } from '@server/models/movie'
+import { RichText } from '@shared/dtos'
+import { DateTime } from 'luxon'
 
 export const nCheckbox = (checked: boolean): {
   type: 'checkbox'
@@ -217,6 +219,20 @@ export type WithAuth<P> = P & {
   auth?: string
 }
 
+type NotionEventConstructor = {
+  id: string
+  theme: string
+  date: string
+  skipped?: boolean
+  slug?: string | null
+  styledTheme?: RichText[]
+  lastEditedTime?: string
+  lastEditedMovieTime?: string | null
+  submittedBy?: string | null
+  tags?: string[]
+  hideFromHome?: boolean
+}
+
 type NotionMovieConstructor = {
   id: string
   title: string
@@ -229,6 +245,51 @@ type NotionMovieConstructor = {
   theaterName?: string | null
   showingUrl?: string | null
   tmdbId?: number | null
+}
+
+export class NotionEvent {
+  public id: string = ''
+  public theme: string = ''
+  public date: string = ''
+  public skipped: boolean = false
+  public slug: string | null = null
+  public styledTheme: RichText[] = []
+  public lastEditedTime: string = ''
+  public lastEditedMovieTime: string | null = null
+  public submittedBy: string | null = null
+  public tags: string[] = []
+  public hideFromHome: boolean = false
+
+  constructor (event: NotionEventConstructor) {
+    Object.keys(event).forEach((key) => {
+      const typedKey = key as keyof NotionEventConstructor
+      if (event[typedKey] === undefined) {
+        delete event[typedKey]
+      }
+    })
+    Object.assign(this, event)
+  }
+
+  toPageObjectResponse (): PageObjectResponse {
+    return pageObjectResponse(this.id, {
+      Date: nDate(this.date),
+      Theme: nTitle(this.theme),
+      Skipped: nCheckbox(this.skipped ?? false),
+      Slug: nRichText(this.slug ?? null),
+      'Styled Theme': nRichText(this.styledTheme ?? []),
+      'Last edited time': nLastEditedTime(this.lastEditedTime ?? DateTime.now().toISO()),
+      'Last edited movie time': nFormula(this.lastEditedMovieTime || null),
+      'Submitted By': nRichText(this.submittedBy ?? null),
+      Tags: nMultiSelect(this.tags ?? []),
+      'Hide from Home': nCheckbox(this.hideFromHome ?? false),
+    })
+  }
+
+  static demo = () => new NotionEvent({
+    id: 'eventId',
+    theme: 'eventTheme',
+    date: '2024-06-01',
+  })
 }
 
 export class NotionMovie {

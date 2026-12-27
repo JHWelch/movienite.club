@@ -52,6 +52,15 @@ export default class NotionAdapter {
     return Movie.fromNotion(record)
   }
 
+  async getEvent (id: string): Promise<Event> {
+    const page = await this.#notion.pages.retrieve({ page_id: id })
+    if (!isFullPage(page)) {
+      throw new Error('Page was not successfully retrieved')
+    }
+
+    return Event.fromNotion(page)
+  }
+
   async getEventByDate (date: string): Promise<Event | null> {
     const records = await this.#notion.dataSources.query({
       data_source_id: this.#eventDatabaseId,

@@ -32,7 +32,7 @@ beforeEach(() => {
 
 describe('getMovie', () => {
   beforeEach(() => {
-    notionMock.mockRetrieve()
+    notionMock.mockRetrieveMovie()
   })
 
   describe('when the movie exists', () => {
@@ -129,6 +129,53 @@ describe('getMovieByTmdbId', () => {
         property: 'TMDB Id',
         number: { equals: 123 },
       },
+    })
+  })
+})
+
+describe('getEvent', () => {
+  beforeEach(() => {
+    notionMock.mockRetrieveEvent()
+  })
+
+  describe('when the movie exists', () => {
+    beforeEach(() => {
+      notionMock.mockIsFullPage(true)
+    })
+
+    it('should return the event', async () => {
+      const event = await new NotionAdapter(mockConfig()).getEvent('eventId')
+
+      expect(event).toMatchObject({
+        date: DateTime.fromISO('2024-06-01', TZ),
+        hideFromHome: false,
+        id: 'eventId',
+        isSkipped: false,
+        lastUpdated: expect.any(DateTime),
+        movies: [],
+        slug: null,
+        styledTheme: [],
+        submittedBy: null,
+        tags: [],
+        theme: 'eventTheme',
+      })
+    })
+
+    it ('calls the retrieve method with page_id', async () => {
+      await new NotionAdapter(mockConfig()).getEvent('eventId')
+
+      expect(notionMock.retrieve).toHaveBeenCalledWith({ page_id: 'eventId' })
+    })
+  })
+
+  describe('returns not full page', () => {
+    beforeEach(() => {
+      notionMock.mockIsFullPage(false)
+    })
+
+    it('should throw an error', async () => {
+      await expect(new NotionAdapter(mockConfig()).getEvent('eventId'))
+        .rejects.toThrow('Page was not successfully retrieved')
     })
   })
 })

@@ -25,7 +25,7 @@ export default class AdminTestController {
     res.sendStatus(204)
   }
 
-  discordEventPoll = async (req: Request, res: Response): Promise<void> => {
+  discordPoll = async (req: Request, res: Response): Promise<void> => {
     const { eventIds } = req.body
     const events = await Promise.all(
       eventIds.map((id: string) => this.notion.getEvent(id)),

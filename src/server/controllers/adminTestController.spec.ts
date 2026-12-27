@@ -109,7 +109,7 @@ describe('discordWebhook', () => {
   })
 })
 
-describe('discordEventPoll', () => {
+describe('discordPoll', () => {
   it('sends a poll to discord', async () => {
     const fetchMock = mockFetch()
     const events = [
@@ -139,7 +139,7 @@ describe('discordEventPoll', () => {
       return Promise.resolve(new Response(null, { status: 204 }))
     })
 
-    await adminTestController.discordEventPoll(req, res)
+    await adminTestController.discordPoll(req, res)
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })

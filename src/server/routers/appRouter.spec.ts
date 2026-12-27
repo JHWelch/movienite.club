@@ -54,6 +54,7 @@ it('registers all routes', () => {
     '/cron/reminders':  { get: true },
     '/events/:eventId/event':  { get: true },
     '/api/admin/discord':  { post: true },
+    '/api/admin/discord/poll':  { post: true },
     '/api/admin/rsvps':  { get: true },
   })
 })

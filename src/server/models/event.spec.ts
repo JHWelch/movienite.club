@@ -155,6 +155,17 @@ describe('fromNotion', () => {
       lastUpdated: DateTime.fromISO('2023-08-12T15:45:00.000Z'),
     })
   })
+
+  it('can create an event without a date', () => {
+    expect(Event.fromNotion(NotionMock.mockEvent({
+      id: 'eventId4',
+      date: null,
+      theme: 'theme4',
+      lastEditedTime: '2022-08-12T15:45:00.000Z',
+    }))).toMatchObject({
+      date: null,
+    })
+  })
 })
 
 describe('rsvpUrl', () => {

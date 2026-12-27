@@ -13,7 +13,7 @@ import { CHICAGO, TZ } from '@server/config/tz'
 export type EventConstructor = {
   id: string
   theme: string
-  date: DateTime
+  date: DateTime | null
   styledTheme?: RichText[]
   isSkipped?: boolean
   slug?: string | null
@@ -31,7 +31,7 @@ export type EventDtoOptions = {
 export class Event {
   public id: string = ''
   public theme: string = ''
-  public date: DateTime = DateTime.now().setZone(CHICAGO)
+  public date: DateTime| null = null
   public styledTheme: RichText[] = []
   public isSkipped: boolean = false
   public slug: string | null = null
@@ -57,7 +57,9 @@ export class Event {
     return new Event({
       id: record.id,
       theme: properties.Theme.title[0].plain_text,
-      date: DateTime.fromISO(properties.Date.date.start, TZ),
+      date: properties.Date.date?.start
+        ? DateTime.fromISO(properties.Date.date.start, TZ)
+        : null,
       isSkipped: properties.Skipped.checkbox,
       slug: properties.Slug?.rich_text[0]?.plain_text,
       styledTheme: properties['Styled Theme']?.rich_text,

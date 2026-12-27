@@ -122,7 +122,7 @@ export class NotionMock {
 
   static mockEvent = (event: {
     id: string
-    date: string
+    date: string | null
     theme: string
     skipped?: boolean
     slug?: string | null

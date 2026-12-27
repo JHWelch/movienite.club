@@ -37,8 +37,10 @@ export default class DiscordAdapter {
   eventPoll = async (events: Event[]): Promise<void> => {
     const payload = {
       poll: {
-        question: 'What theme should be choose next week?',
-        answers: events.map((event) => ({ text: event.theme })),
+        question: {
+          text: 'What theme should be choose next week?',
+        },
+        answers: events.map((event) => ({ poll_media: { text: event.theme } })),
       },
     }
 

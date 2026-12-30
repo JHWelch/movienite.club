@@ -36,6 +36,16 @@ export default class DiscordAdapter {
 
   eventPoll = async (events: Event[]): Promise<void> => {
     const payload = {
+      content: [
+        '# Vote on the next theme!',
+        ...events.flatMap((event) => [
+          `## ${event.theme}` ,
+          `*Submitted by ${event.submittedBy}*`,
+          ...event.movies.map(
+            movie => `- [${movie.title} (${movie.year})](<${movie.url}>)`,
+          ),
+        ]),
+      ].join('\n'),
       poll: {
         question: {
           text: 'What theme should be choose next week?',

@@ -112,10 +112,12 @@ describe('eventPoll', () => {
       new EventFactory().make({
         theme: 'Event 1',
         date: DateTime.fromISO('2024-06-01T20:00:00Z'),
+        submittedBy: 'User 1',
       }),
       new EventFactory().make({
         theme: 'Event 2',
         date: DateTime.fromISO('2024-06-02T20:00:00Z'),
+        submittedBy: 'User 2',
       }),
     ]
 
@@ -129,6 +131,7 @@ describe('eventPoll', () => {
         { poll_media: { text: 'Event 1' } },
         { poll_media: { text: 'Event 2' } },
       ])
+      expect(response.content).toMatchSnapshot()
 
       return Promise.resolve(new Response(null, { status: 204 }))
     })

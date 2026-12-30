@@ -164,7 +164,7 @@ export default class NotionAdapter {
     const properties = record.properties as unknown as EventProperties
 
     const movies = await Promise.all(
-      properties.Movies.relation
+      (properties.Movies?.relation ?? [])
         .map((relation) => this.getMovie(relation.id)),
     )
 

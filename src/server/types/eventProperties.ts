@@ -14,7 +14,7 @@ export default interface EventProperties {
   Skipped: {
     checkbox: boolean
   }
-  Movies: {
+  Movies?: {
     relation: Array<{
       id: string
     }>

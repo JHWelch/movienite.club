@@ -108,6 +108,7 @@ describe('fromNotion', () => {
     }))).toEqual({
       id: 'eventId3',
       date: DateTime.fromISO('2021-01-15', TZ),
+      emoji: null,
       isSkipped: false,
       slug: null,
       movies: [],

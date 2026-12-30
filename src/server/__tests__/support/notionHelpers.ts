@@ -226,6 +226,7 @@ type NotionEventConstructor = {
   skipped?: boolean
   slug?: string | null
   styledTheme?: RichText[]
+  movies?: NotionMovie[]
   lastEditedTime?: string
   lastEditedMovieTime?: string | null
   submittedBy?: string | null
@@ -254,6 +255,7 @@ export class NotionEvent {
   public skipped: boolean = false
   public slug: string | null = null
   public styledTheme: RichText[] = []
+  public movies: NotionMovie[] = []
   public lastEditedTime: string = ''
   public lastEditedMovieTime: string | null = null
   public submittedBy: string | null = null
@@ -276,6 +278,7 @@ export class NotionEvent {
       Theme: nTitle(this.theme),
       Skipped: nCheckbox(this.skipped ?? false),
       Slug: nRichText(this.slug ?? null),
+      Movies: nRelation(this.movies),
       'Styled Theme': nRichText(this.styledTheme ?? []),
       'Last edited time': nLastEditedTime(this.lastEditedTime ?? DateTime.now().toISO()),
       'Last edited movie time': nFormula(this.lastEditedMovieTime || null),

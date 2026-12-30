@@ -48,7 +48,7 @@ export default class DiscordAdapter {
       ].join('\n'),
       poll: {
         question: {
-          text: 'What theme should be choose next week?',
+          text: 'What should next week\'s theme be?',
         },
         answers: events.map((event) => ({ poll_media: { text: event.theme } })),
       },

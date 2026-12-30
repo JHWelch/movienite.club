@@ -307,6 +307,7 @@ describe('getEvents', () => {
       {
         id: 'eventId3',
         date: DateTime.fromISO('2021-01-15', TZ),
+        emoji: null,
         isSkipped: false,
         slug: null,
         movies: [],
@@ -319,6 +320,7 @@ describe('getEvents', () => {
       }, {
         id: 'eventId2',
         date: DateTime.fromISO('2021-01-08', TZ),
+        emoji: null,
         isSkipped: true,
         slug: null,
         movies: [],
@@ -331,6 +333,7 @@ describe('getEvents', () => {
       }, {
         id: 'eventId1',
         date: DateTime.fromISO('2021-01-01', TZ),
+        emoji: null,
         isSkipped: false,
         slug: 'eventSlug',
         movies: [],

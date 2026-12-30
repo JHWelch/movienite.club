@@ -98,6 +98,7 @@ const movieInput = ref<InstanceType<typeof MovieSearchInput> | null>(null)
 
     <Button
       :disabled="submitting || !formData.id"
+      size="small"
       @click="submit()"
     >
       <span v-if="!submitting">

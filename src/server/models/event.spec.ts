@@ -108,6 +108,7 @@ describe('fromNotion', () => {
     }))).toEqual({
       id: 'eventId3',
       date: DateTime.fromISO('2021-01-15', TZ),
+      emoji: null,
       isSkipped: false,
       slug: null,
       movies: [],
@@ -153,6 +154,17 @@ describe('fromNotion', () => {
       lastEditedMovieTime: '2023-08-12T15:45:00.000+00:00',
     }))).toMatchObject({
       lastUpdated: DateTime.fromISO('2023-08-12T15:45:00.000Z'),
+    })
+  })
+
+  it('can create an event without a date', () => {
+    expect(Event.fromNotion(NotionMock.mockEvent({
+      id: 'eventId4',
+      date: null,
+      theme: 'theme4',
+      lastEditedTime: '2022-08-12T15:45:00.000Z',
+    }))).toMatchObject({
+      date: null,
     })
   })
 })

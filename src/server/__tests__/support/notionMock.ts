@@ -9,6 +9,7 @@ import {
 import { RichText } from '@shared/dtos'
 import {
   NotionMovie,
+  NotionEvent,
   WithAuth,
   nCheckbox,
   nDate,
@@ -72,7 +73,19 @@ export class NotionMock {
   mockIsFullPage = (response: boolean) =>
     isFullPage.mockReturnValue(response)
 
-  mockRetrieve = (movie?: NotionMovie) => {
+  mockRetrieveEvent = (event?: NotionEvent) => {
+    const notionEvent = event ?? NotionEvent.demo()
+
+    this.retrieve.mockImplementationOnce(
+      (async (_args: WithAuth<GetPageParameters>): Promise<GetPageResponse> => {
+        return notionEvent.toPageObjectResponse() as GetPageResponse
+      }) as unknown as (this: any, ...args: unknown[]) => void, // eslint-disable-line @typescript-eslint/no-explicit-any
+    )
+
+    return { pages: { retrieve: this.retrieve } }
+  }
+
+  mockRetrieveMovie = (movie?: NotionMovie) => {
     const notionMovie = movie ?? NotionMovie.demo()
 
     this.retrieve.mockImplementationOnce(
@@ -109,7 +122,7 @@ export class NotionMock {
 
   static mockEvent = (event: {
     id: string
-    date: string
+    date: string | null
     theme: string
     skipped?: boolean
     slug?: string | null

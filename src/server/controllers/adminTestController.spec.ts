@@ -1,5 +1,5 @@
 import { mockFetch } from '@server/__tests__/support/fetchMock'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import AdminTestController from '@server/controllers/adminTestController'
 import DiscordAdapter from '@server/data/discord/discordAdapter'
 import { mockConfig } from '@server/__tests__/support/mockConfig'
@@ -9,16 +9,26 @@ import FirestoreAdapter from '@server/data/firestore/firestoreAdapter'
 import { FirebaseMock } from '@server/__tests__/support/firebaseMock'
 import { DateTime } from 'luxon'
 import { TZ } from '@server/config/tz'
+import NotionAdapter from '@server/data/notion/notionAdapter'
+import { NotionMock } from '@server/__tests__/support/notionMock'
+import { NotionEvent } from '@server/__tests__/support/notionHelpers'
 
 const { res, mockClear } = getMockRes()
 
 vi.mock('firebase-admin/app')
 vi.mock('firebase-admin/firestore')
+vi.mock('@notionhq/client')
 
 let config: Config
 let discord: DiscordAdapter
 let firestore: FirestoreAdapter
+let notion: NotionAdapter
 let adminTestController: AdminTestController
+let notionMock: NotionMock
+
+beforeAll(() => {
+  notionMock = new NotionMock()
+})
 
 beforeEach(() => {
   mockClear()
@@ -26,7 +36,8 @@ beforeEach(() => {
 
   discord = new DiscordAdapter(config)
   firestore = new FirestoreAdapter(config)
-  adminTestController = new AdminTestController(discord, firestore)
+  notion = new NotionAdapter(config)
+  adminTestController = new AdminTestController(discord, firestore, notion)
 })
 
 describe('discordWebhook', () => {
@@ -95,5 +106,41 @@ describe('discordWebhook', () => {
 
     expect(res.status).toHaveBeenCalledWith(404)
     expect(res.send).toHaveBeenCalledWith('Event not found')
+  })
+})
+
+describe('discordPoll', () => {
+  it('sends a poll to discord', async () => {
+    const fetchMock = mockFetch()
+    const events = [
+      NotionEvent.demo({ theme: 'Event 1' }),
+      NotionEvent.demo({ theme: 'Event 2' }),
+    ]
+    notionMock.mockIsFullPage(true)
+    events.forEach(event => notionMock.mockRetrieveEvent(event))
+
+    const req = getMockReq({
+      body: {
+        eventIds: events.map(event => event.id),
+      },
+    })
+
+    fetchMock.mockImplementationOnce((url, options) => {
+      const response = JSON.parse(options?.body?.toString() ?? '')
+      expect(url).toBe('https://DISCORD_WEBHOOK')
+      expect(options?.method).toBe('POST')
+      expect(options?.headers).toEqual({ 'Content-Type': 'application/json' })
+      expect(response.poll.question.text).toBe('What should next week\'s theme be?')
+      expect(response.poll.answers).toEqual([
+        { poll_media: { text: 'Event 1' } },
+        { poll_media: { text: 'Event 2' } },
+      ])
+
+      return Promise.resolve(new Response(null, { status: 204 }))
+    })
+
+    await adminTestController.discordPoll(req, res)
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Info from '@client/components/admin/Info.vue'
 import FormInput from '@client/components/form/FormInput.vue'
 import AddMovie from '@client/components/admin/AddMovie.vue'
 import { jsonHeaders } from '@client/data/headers'
@@ -9,6 +8,8 @@ import { computed, ref } from 'vue'
 import Button from '@client/components/buttons/Button.vue'
 import TestWebhook from '@client/components/admin/TestWebhook.vue'
 import Rsvps from '@client/components/admin/Rsvps.vue'
+import EventsMeta from '@client/components/admin/EventsMeta.vue'
+import TestPollWebhook from '@client/components/admin/TestPollWebhook.vue'
 
 const cacheEventsLoading = ref<boolean>(false)
 const cacheEventsOutput = ref<CacheEventsOutput | null>(null)
@@ -67,7 +68,7 @@ const displayNewLastUpdated = computed(
 
 <template>
   <div class="flex flex-col items-center w-full">
-    <div class="max-w-4xl py-10">
+    <div class="max-w-4xl py-10 md:max-w-none">
       <div class="flex flex-col items-center px-4 py-5 md:px-8">
         <h1 class="text-2xl font-semibold">
           Admin
@@ -78,51 +79,42 @@ const displayNewLastUpdated = computed(
             v-if="cacheEventsOutput"
             class="flex flex-col space-y-4"
           >
-            <Button
-              :disabled="cacheEventsLoading"
-              @click="() => cacheEvents()"
-            >
-              <span>
-                {{ cacheEventsLoading ? 'Syncing Events' : 'Sync Events' }}
-              </span>
+            <div class="flex flex-col space-y-4 md:flex-row md:space-y-0 md:space-x-4">
+              <div class="flex flex-col space-y-4">
+                <Button
+                  :disabled="cacheEventsLoading"
+                  @click="() => cacheEvents()"
+                >
+                  <span>
+                    {{ cacheEventsLoading ? 'Syncing Events' : 'Sync Events' }}
+                  </span>
 
-              <ArrowPathIcon
-                v-if="cacheEventsLoading"
-                class="w-6 h-6 animate-spin"
-              />
-            </Button>
+                  <ArrowPathIcon
+                    v-if="cacheEventsLoading"
+                    class="w-6 h-6 animate-spin"
+                  />
+                </Button>
 
-            <div class="flex w-full">
-              <div class="grid w-full grid-cols-2 gap-4">
-                <Info
-                  title="Events Cached"
-                  :value="cacheEventsOutput.updatedEvents.toString()"
+                <EventsMeta
+                  :events-cached="cacheEventsOutput.updatedEvents.toString()"
+                  :movies-populated="cacheEventsOutput.tmdbMoviesSynced.length.toString()"
+                  :display-previous-last-updated="displayPreviousLastUpdated"
+                  :display-new-last-updated="displayNewLastUpdated"
                 />
+              </div>
 
-                <Info
-                  title="Movies Populated"
-                  :value="cacheEventsOutput.tmdbMoviesSynced.length.toString()"
-                />
+              <div class="md:min-w-80">
+                <AddMovie />
 
-                <Info
-                  title="Previous Last Updated"
-                  :value="displayPreviousLastUpdated"
-                  :style="'large'"
-                />
-
-                <Info
-                  title="Current Last Updated"
-                  :value="displayNewLastUpdated"
-                  :style="'large'"
-                />
+                <Rsvps :password="password" />
               </div>
             </div>
 
-            <AddMovie />
+            <div class="flex flex-col md:flex-row">
+              <TestWebhook :password="password" />
 
-            <TestWebhook :password="password" />
-
-            <Rsvps :password="password" />
+              <TestPollWebhook :password="password" />
+            </div>
           </div>
 
           <div

@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`eventPoll > will send a poll to Discord with all the passed events 1`] = `
+"# Vote on the next theme!
+##  Event 1
+*Submitted by User 1*
+##  Event 2
+*Submitted by User 2*"
+`;

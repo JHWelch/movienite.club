@@ -35,7 +35,7 @@ export default function createAppRouter (
   const suggestionController = new SuggestionController(notion, tmdb)
   const eventController = new EventController(firestore)
   const eventEventController = new EventEventController(firestore)
-  const adminTestController = new AdminTestController(discord, firestore)
+  const adminTestController = new AdminTestController(discord, firestore, notion)
 
   const router = Router()
 
@@ -58,6 +58,7 @@ export default function createAppRouter (
   router.get('/events/:eventId/event', eventEventController.show)
 
   router.post('/api/admin/discord', adminTestController.discordWebhook)
+  router.post('/api/admin/discord/poll', adminTestController.discordPoll)
   router.get('/api/admin/rsvps', rsvpController.index)
 
   return router

@@ -8,12 +8,12 @@ import { FirestoreEvent } from '@server/data/firestore/firestoreTypes'
 import { RichText, EventDto } from '@shared/dtos'
 import { timeStringAsMinutes } from '@server/helpers/timeStrings'
 import { DateTime } from 'luxon'
-import { CHICAGO, TZ } from '@server/config/tz'
+import { TZ } from '@server/config/tz'
 
 export type EventConstructor = {
   id: string
   theme: string
-  date: DateTime
+  date: DateTime | null
   styledTheme?: RichText[]
   isSkipped?: boolean
   slug?: string | null
@@ -22,6 +22,7 @@ export type EventConstructor = {
   submittedBy?: string | null
   tags?: string[]
   hideFromHome?: boolean
+  emoji?: string | null
 }
 
 export type EventDtoOptions = {
@@ -31,7 +32,7 @@ export type EventDtoOptions = {
 export class Event {
   public id: string = ''
   public theme: string = ''
-  public date: DateTime = DateTime.now().setZone(CHICAGO)
+  public date: DateTime| null = null
   public styledTheme: RichText[] = []
   public isSkipped: boolean = false
   public slug: string | null = null
@@ -40,6 +41,7 @@ export class Event {
   public submittedBy: string | null = null
   public tags: string[] = []
   public hideFromHome: boolean = false
+  public emoji?: string | null
 
   constructor (event: EventConstructor) {
     Object.keys(event).forEach((key) => {
@@ -57,7 +59,9 @@ export class Event {
     return new Event({
       id: record.id,
       theme: properties.Theme.title[0].plain_text,
-      date: DateTime.fromISO(properties.Date.date.start, TZ),
+      date: properties.Date.date?.start
+        ? DateTime.fromISO(properties.Date.date.start, TZ)
+        : null,
       isSkipped: properties.Skipped.checkbox,
       slug: properties.Slug?.rich_text[0]?.plain_text,
       styledTheme: properties['Styled Theme']?.rich_text,
@@ -65,6 +69,7 @@ export class Event {
       submittedBy: properties['Submitted By']?.rich_text[0]?.plain_text,
       tags: properties.Tags?.multi_select.map((tag) => tag.name) ?? [],
       hideFromHome: properties['Hide from Home']?.checkbox ?? false,
+      emoji: record.icon?.type === 'emoji' ? record.icon?.emoji : null,
     })
   }
 
@@ -86,7 +91,7 @@ export class Event {
   }
 
   displayDate (): string {
-    return this.date.toFormat('EEEE, LLLL d')
+    return this.date?.toFormat('EEEE, LLLL d') ?? ''
   }
 
   setMovies (movies: Movie[]): Event {
@@ -119,7 +124,7 @@ export class Event {
     return {
       id: this.id,
       theme: this.theme,
-      date: Timestamp.fromDate(this.date.toJSDate()),
+      date: Timestamp.fromDate(this.dateRequired.toJSDate()),
       movies: this.movies.map((movie) => movie.toFirebaseDTO()),
       slug: this.slug,
       isSkipped: this.isSkipped,
@@ -132,15 +137,15 @@ export class Event {
   }
 
   get dateString (): string {
-    return this.date.toISODate() ?? ''
+    return this.date?.toISODate() ?? ''
   }
 
   get monthDayDisplayDate (): string {
-    return this.date.toFormat('M/d')
+    return this.date?.toFormat('M/d') ?? ''
   }
 
   get isPast (): boolean {
-    return this.date < DateTime.now()
+    return this.date ? this.date < DateTime.now() : false
   }
 
   get totalLength (): number {
@@ -171,7 +176,7 @@ export class Event {
 
     const minutes = timeStringAsMinutes(firstTime?.time ?? '6:00 PM')
 
-    return this.date.plus({ minutes: minutes - 30 })
+    return this.dateRequired.plus({ minutes: minutes - 30 })
   }
 
   get rsvpUrl (): string {
@@ -184,6 +189,14 @@ export class Event {
 
   private sumLengths (movies: Movie[]): number {
     return movies.reduce((total, movie) => (movie.length ?? 0) + total, 0)
+  }
+
+  private get dateRequired (): DateTime {
+    if (!this.date) {
+      throw new Error('Event date is not set')
+    }
+
+    return this.date
   }
 
   private static parseLastUpdated (properties: EventProperties): DateTime {

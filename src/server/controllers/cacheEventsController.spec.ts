@@ -448,7 +448,7 @@ describe('store', () => {
           lastEditedTime: DateTime.now().toISO(),
         }),
       ])
-      notionMock.mockRetrieve(notionResponse)
+      notionMock.mockRetrieveMovie(notionResponse)
       req = getMockReq()
     })
 
@@ -521,7 +521,7 @@ describe('store', () => {
           lastEditedTime: DateTime.now().toISO(),
         }),
       ])
-      notionMock.mockRetrieve(notionResponse)
+      notionMock.mockRetrieveMovie(notionResponse)
       req = getMockReq()
       const tmdbMock = new TmdbMock(mockFetch())
       tmdbMock.mockSearchMovie(tmdb)
@@ -574,7 +574,7 @@ describe('store', () => {
           movies: notionResponse,
         }),
       ])
-      notionResponse.forEach((movie) => notionMock.mockRetrieve(movie))
+      notionResponse.forEach((movie) => notionMock.mockRetrieveMovie(movie))
     }
 
     describe('no times at all, even numbers', () => {

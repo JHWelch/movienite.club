@@ -39,7 +39,7 @@ export default class DiscordAdapter {
       content: [
         '# Vote on the next theme!',
         ...events.flatMap((event) => [
-          `## ${event.theme}` ,
+          `## ${event.emoji ?? ''} ${event.theme}` ,
           `*Submitted by ${event.submittedBy}*`,
           ...event.movies.map(
             movie => `- [${movie.title} (${movie.year})](<${movie.url}>)`,
@@ -50,7 +50,10 @@ export default class DiscordAdapter {
         question: {
           text: 'What should next week\'s theme be?',
         },
-        answers: events.map((event) => ({ poll_media: { text: event.theme } })),
+        answers: events.map((event) => ({ poll_media: {
+          text: event.theme,
+          ...(event.emoji ? { emoji: { name: event.emoji } } : {}),
+        } })),
       },
     }
 

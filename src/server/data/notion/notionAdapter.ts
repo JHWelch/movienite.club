@@ -58,7 +58,7 @@ export default class NotionAdapter {
       throw new Error('Page was not successfully retrieved')
     }
 
-    return Event.fromNotion(page)
+    return await this.recordToEvent(page)
   }
 
   async getEventByDate (date: string): Promise<Event | null> {

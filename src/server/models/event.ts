@@ -22,6 +22,7 @@ export type EventConstructor = {
   submittedBy?: string | null
   tags?: string[]
   hideFromHome?: boolean
+  emoji?: string | null
 }
 
 export type EventDtoOptions = {
@@ -40,6 +41,7 @@ export class Event {
   public submittedBy: string | null = null
   public tags: string[] = []
   public hideFromHome: boolean = false
+  public emoji?: string | null
 
   constructor (event: EventConstructor) {
     Object.keys(event).forEach((key) => {
@@ -67,6 +69,7 @@ export class Event {
       submittedBy: properties['Submitted By']?.rich_text[0]?.plain_text,
       tags: properties.Tags?.multi_select.map((tag) => tag.name) ?? [],
       hideFromHome: properties['Hide from Home']?.checkbox ?? false,
+      emoji: record.icon?.type === 'emoji' ? record.icon?.emoji : null,
     })
   }
 

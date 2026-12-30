@@ -60,7 +60,7 @@ const movieInput = ref<InstanceType<typeof MovieSearchInput> | null>(null)
     class="flex flex-col space-y-2 border-4 border-black border-double"
     @submit.prevent="submit"
   >
-    <h2 class="font-semibold ">
+    <h2 class="font-semibold">
       Add Movie
     </h2>
 

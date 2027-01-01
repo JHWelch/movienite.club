@@ -21,13 +21,13 @@ LOCATION:5445 N Kenmore Ave Apt 1S\\, Chicago\\, IL 60640
 STATUS:CONFIRMED
 ORGANIZER;CN="Rachel & Jordan":MAILTO:fam@wowellworld.com
 X-MICROSOFT-CDO-BUSYSTATUS:BUSY
-X-ALT-DESC;FMTTYPE=text/html:<p><html><body>   <p>Come one, come all (okay 
-	maybe not all) to the Welch-Cowell/Cowell-Welch/Wowell household for a rec
-	urring thursday Movie Nite!</p>    <p>This week\\'s theme is <b>theme</b>.<
-	/p>    <ul>            <li>         <b>6:00 PM</b>         -         <i>La
-	byrinth</i>         (1986)       </li>            <li>         <b>8:00 PM<
-	/b>         -         <i>The NeverEnding Story</i>         (1984)       </
-	li>        </ul> </body></html> </p>
+X-ALT-DESC;FMTTYPE=text/html:<p><html><body>   <p>Come one\\, come all (okay
+	 maybe not all) to the Welch-Cowell/Cowell-Welch/Wowell household for a re
+	curring thursday Movie Nite!</p>    <p>This week\\\\'s theme is <b>theme</b>
+	.</p>    <ul>            <li>         <b>6:00 PM</b>         -         <i>
+	Labyrinth</i>         (1986)       </li>            <li>         <b>8:00 P
+	M</b>         -         <i>The NeverEnding Story</i>         (1984)       
+	</li>        </ul> </body></html> </p>
 DURATION:PT240M
 END:VEVENT
 END:VCALENDAR

@@ -66,6 +66,8 @@ describe('show', () => {
     })
 
     it('returns a calendar event for the event', async () => {
+      vi.useFakeTimers().setSystemTime(new Date().getTime())
+
       await new EventEventController(firestoreAdapter).show(req, res)
 
       expect(res.type).toHaveBeenCalledWith('text/calendar')
